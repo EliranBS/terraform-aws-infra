@@ -16,6 +16,14 @@ The project creates a basic public web architecture that contains:
 - An HTTP listener on port 80 that forwards requests to the Target Group.
 - Useful outputs for the VPC, subnets, EC2 public IP addresses, and ALB DNS name.
 
+## Review the design offline
+
+Open [outputs.tf](chatgpt-doiteasy/outputs.tf) alongside the [output reference](#outputs).
+Trace `vpc_id` and `public_subnet_ids` to the network resources, then compare
+`ec2_public_ips` (two instance addresses) with `load_balancer_dns_name`
+(the single load balancer hostname). The file shows where each value comes
+from. You can review it without an AWS account, Terraform state or a deployment.
+
 ## How the Architecture Works
 
 The architecture is intentionally simple and suitable for a first Terraform assignment:
